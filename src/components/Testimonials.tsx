@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-const quotes = [
-  { q: "The best cortado on the West Coast. I’d cross town for it.", a: "Mara K. — Portland Monthly" },
-  { q: "Quiet, intentional, and absurdly good. My new ritual.", a: "Daniel R. — Regular since ’21" },
-  { q: "They treat coffee the way a good kitchen treats produce.", a: "Sasha L. — Eater PDX" },
-];
+import { testimonials as quotes } from "@/data/content";
 
 export default function Testimonials() {
   const [i, setI] = useState(0);
@@ -35,9 +30,9 @@ export default function Testimonials() {
               }`}
             >
               <p className="font-display italic text-[8.5vw] sm:text-4xl md:text-6xl leading-[1.05] tracking-tight">
-                “{q.q}”
+                “{q.quote}”
               </p>
-              <footer className="mt-8 font-mono-label text-mutedtext">— {q.a}</footer>
+              <footer className="mt-8 font-mono-label text-mutedtext">— {q.author}</footer>
             </blockquote>
           ))}
         </div>

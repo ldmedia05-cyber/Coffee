@@ -1,11 +1,4 @@
-const items = [
-  "Single Origin",
-  "Slow Roasted",
-  "Hand Poured",
-  "Locally Sourced",
-  "Est. 2018",
-  "Direct Trade",
-];
+import { marqueeItems as items } from "@/data/content";
 
 export default function Marquee() {
   const loop = [...items, ...items, ...items];

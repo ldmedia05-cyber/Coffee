@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { motion, AnimatePresence } from "framer-motion";
+import { brand, navLinks as links, orderCta } from "@/data/content";
 
-const links = [
-  { label: "Craft", href: "#story" },
-  { label: "Menu", href: "#menu" },
-  { label: "Visit", href: "#visit" },
-  { label: "Stories", href: "#testimonials" },
-];
+function Wordmark() {
+  return (
+    <>
+      {brand.nameStart}
+      <span className="text-caramel">.</span>
+      {brand.nameEnd}
+    </>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,9 +34,9 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
-        <Link to="/" className="font-display text-2xl tracking-tight">
-          Brew<span className="text-caramel">.</span>Bloom
-        </Link>
+        <a href="#" className="font-display text-2xl tracking-tight">
+          <Wordmark />
+        </a>
 
         <nav className="hidden md:flex items-center gap-10">
           {links.map((l) => (
@@ -47,8 +50,8 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <a href="#newsletter" className="hidden md:inline-flex pill pill-primary">
-          Order Online <span className="arrow">→</span>
+        <a href={orderCta.href} className="hidden md:inline-flex pill pill-primary">
+          {orderCta.label} <span className="arrow">→</span>
         </a>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -64,7 +67,9 @@ export default function Navbar() {
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <div className="flex flex-col h-full p-8">
               <div className="flex items-center justify-between">
-                <span className="font-display text-2xl">Brew<span className="text-caramel">.</span>Bloom</span>
+                <span className="font-display text-2xl">
+                  <Wordmark />
+                </span>
                 <button onClick={() => setOpen(false)} aria-label="Close menu">
                   <X className="size-6" />
                 </button>
@@ -87,11 +92,11 @@ export default function Navbar() {
                 </AnimatePresence>
               </nav>
               <a
-                href="#newsletter"
+                href={orderCta.href}
                 onClick={() => setOpen(false)}
                 className="pill pill-primary self-start bg-cream text-espresso border-cream"
               >
-                Order Online <span className="arrow">→</span>
+                {orderCta.label} <span className="arrow">→</span>
               </a>
             </div>
           </SheetContent>

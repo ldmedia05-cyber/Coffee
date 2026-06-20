@@ -2,15 +2,8 @@ import { useGsapContext } from "@/hooks/useGsapContext";
 import { gsap, ScrollTrigger, prefersReducedMotion, isMobileViewport } from "@/lib/gsap";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
-
-const drinks = [
-  { name: "Cortado", price: "$4.50", note: "Equal parts espresso & steamed milk.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=80" },
-  { name: "Pour Over", price: "$5.00", note: "Single origin, brewed to order.", img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&q=80" },
-  { name: "Flat White", price: "$4.75", note: "Velvet microfoam, double ristretto.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=900&q=80" },
-  { name: "Espresso", price: "$3.50", note: "Our seasonal house blend.", img: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=900&q=80" },
-  { name: "Iced Latte", price: "$5.25", note: "Slow-steeped, never bitter.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=80" },
-  { name: "Cappuccino", price: "$4.50", note: "Dry foam, dusted with cacao.", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=900&q=80" },
-];
+import { drinks } from "@/data/products";
+import { menuIntro } from "@/data/content";
 
 export default function MenuScroller() {
   const ref = useGsapContext<HTMLElement>(() => {
@@ -38,13 +31,13 @@ export default function MenuScroller() {
     <section ref={ref} id="menu" className="relative bg-darkroast text-cream grain overflow-hidden">
       <div className="relative z-10 pt-20 md:pt-24 pb-8 md:pb-10 px-5 md:px-10 max-w-[1400px] mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
-          <span className="font-mono-label text-cream/60">Menu</span>
+          <span className="font-mono-label text-cream/60">{menuIntro.label}</span>
           <h2 className="font-display text-5xl md:text-7xl leading-[0.95] mt-3">
-            Signature <span className="italic text-caramel">pours.</span>
+            {menuIntro.titleStart} <span className="italic text-caramel">{menuIntro.titleAccent}</span>
           </h2>
         </div>
         <p className="max-w-sm text-cream/70 text-sm md:text-base">
-          A short, rotating menu. Each drink built around a single bean, served the way it deserves.
+          {menuIntro.description}
         </p>
       </div>
 

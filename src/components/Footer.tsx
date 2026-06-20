@@ -1,6 +1,12 @@
 import { useGsapContext } from "@/hooks/useGsapContext";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import { Instagram, Twitter } from "lucide-react";
+import { Instagram, Twitter, type LucideIcon } from "lucide-react";
+import { footer } from "@/data/content";
+
+const ICONS: Record<string, LucideIcon> = {
+  instagram: Instagram,
+  twitter: Twitter,
+};
 
 export default function Footer() {
   const ref = useGsapContext<HTMLElement>(() => {
@@ -31,22 +37,40 @@ export default function Footer() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-20">
           <div>
-            <div className="font-mono-label text-cream/60">Brew & Bloom</div>
+            <div className="font-mono-label text-cream/60">{footer.brandName}</div>
             <p className="mt-4 text-cream/80 max-w-xs leading-relaxed">
-              A small roastery and coffee bar in Portland, Oregon. Slow coffee since 2018.
+              {footer.blurb}
             </p>
           </div>
           <div>
             <div className="font-mono-label text-cream/60">Visit</div>
             <p className="mt-4 text-cream/80 leading-relaxed">
-              218 Maple Avenue<br />Portland, OR 97204<br />hello@brewandbloom.co
+              {footer.addressLines.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  {i < footer.addressLines.length - 1 && <br />}
+                </span>
+              ))}
             </p>
           </div>
           <div>
             <div className="font-mono-label text-cream/60">Follow</div>
             <div className="mt-4 flex gap-4">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-caramel transition" aria-label="Instagram"><Instagram className="size-5" /></a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-caramel transition" aria-label="Twitter"><Twitter className="size-5" /></a>
+              {footer.socials.map((s) => {
+                const Icon = ICONS[s.icon] ?? Instagram;
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-caramel transition"
+                    aria-label={s.label}
+                  >
+                    <Icon className="size-5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -56,13 +80,13 @@ export default function Footer() {
             data-wordmark
             className="wordmark-outline font-display text-[22vw] leading-[0.85] tracking-[-0.04em] text-center md:text-left whitespace-nowrap select-none"
           >
-            BREW & BLOOM
+            {footer.wordmark}
           </div>
         </div>
 
         <div className="border-t border-cream/15 mt-10 py-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-cream/60">
-          <p>© 2026 Brew & Bloom. A VBUILD project. All rights reserved.</p>
-          <p className="font-mono-label">Built by VBUILD</p>
+          <p>{footer.copyright}</p>
+          <p className="font-mono-label">{footer.builtBy}</p>
         </div>
       </div>
     </footer>
